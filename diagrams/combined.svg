@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-label="Combined radio signal path">
+<rect width="920" height="320" fill="#fff8e9"/>
+<g stroke="#b6ab92" stroke-width="1" stroke-dasharray="4 5" fill="none"><path d="M224 24v272M555 24v272"/></g>
+<g font-family="Arial,sans-serif" fill="#625c4c" font-size="13" font-weight="bold"><text x="25" y="25">TUNING</text><text x="240" y="25">LAB 3 · RF BOARD</text><text x="572" y="25">LAB 4 / LAB 5</text></g>
+<g stroke="#29291f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 110h15c0-15 14-15 14 0s14 15 14 0 14-15 14 0 14 15 14 0h18"/>
+<path d="M114 110h35m0-13v26m9-26v26m0-13h48"/>
+<path d="M206 110h38m0-27v54l57-27z" fill="#d9e58e"/><path d="M301 110h22m0-27v54l57-27z" fill="#d9e58e"/>
+<path d="M380 110h30m0-12v24l25-12z" fill="#e9ad72"/><path d="M438 97v26m0-13h113v-30h45m-45 30v105h45"/>
+<circle cx="551" cy="110" r="4" fill="#29291f"/>
+<path d="M596 80h20m0-24v48l54-24z" fill="#e9ad72"/><path d="M670 80h30m0-12h22l15-13v50l-15-13h-22z" fill="#e9ad72"/>
+<path d="M596 215h25m0-23v46l52-23z" fill="#aebbc3"/><path d="M673 215h35"/>
+<g fill="#d9e58e"><rect x="710" y="207" width="20" height="18" rx="3"/><rect x="741" y="194" width="20" height="31" rx="3"/><rect x="772" y="181" width="20" height="44" rx="3"/><rect x="803" y="168" width="20" height="57" rx="3"/></g>
+</g>
+<g font-family="Arial,sans-serif" fill="#29291f" font-size="15" text-anchor="middle"><text x="70" y="151">Coil + capacitor</text><text x="270" y="155">RF gain 1</text><text x="352" y="155">RF gain 2</text><text x="433" y="151">Detector</text><text x="550" y="99"> </text><text x="583" y="67">OUT</text><text x="580" y="202">LEVEL</text><text x="644" y="119">Audio amp</text><text x="720" y="123">Speaker</text><text x="647" y="256">Meter</text><text x="768" y="250">Four LEDs</text></g>
+<text x="25" y="296" font-family="Arial,sans-serif" font-size="13" fill="#625c4c">Signal flow only · See the lab schematics for component wiring and values.</text>
+</svg>
