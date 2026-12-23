@@ -60,19 +60,42 @@ header,.toc{background-color:#f7efdf}
 @media(max-width:760px){.hero{background-size:auto 65%;background-position:right bottom}}
 
 
-/* Product model viewer */
-.product-viewer{border:1px solid #a69b84;border-radius:12px;overflow:hidden;margin:20px 0 12px;background:#ece7da}
-.product-heading{padding:16px 20px;background:#f7efdf;border-bottom:1px solid #a69b84}
-.product-heading h3{margin:4px 0}
-model-viewer{display:block;width:100%;height:clamp(310px,44vw,570px);background:radial-gradient(ellipse at 50% 30%,#fffdf5,#e4ddca 75%);--poster-color:transparent;touch-action:pan-y}
-.viewer-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:#f7efdf;border-top:1px solid #a69b84}
-.viewer-tools button{border:1px solid #827b65;border-radius:5px;background:#fff8e9;color:#29291f;padding:7px 12px;font-size:14px}
-.viewer-tools button:focus-visible,model-viewer:focus-visible{outline:2px solid #a13d22}
-.viewer-tools span{font-size:13px;color:#625c4c;margin-right:auto}
-</style><script type="module" src="vendor/model-viewer.min.js"></script>
+
+/* Vintage Arabic radio palette and ornament */
+:root{--ink:#302017;--wine:#582b31;--gold:#b28a4b;--paper:#f1e2c2;--cream:#fbefd5;--line:#b99b6c}
+body{color:var(--ink);background-color:var(--paper);background-image:url("diagrams/arabesque.svg"),linear-gradient(110deg,#f7e9cc,#ead5a9 70%,#f3e2bd);background-size:190px 190px,cover;background-attachment:fixed}
+header, .toc{background-color:#f3e3c3}
+header{border-bottom:2px solid #715039;position:relative}
+.brand{color:var(--wine)}
+.brand i{background:var(--wine);color:var(--cream);border-color:var(--gold)}
+.hero{background-color:#dfbb7c;background-image:linear-gradient(90deg,#e9cb91ee 15%,#dfbb7c99 65%,#b8884d77),url("diagrams/arabesque.svg");background-size:cover,190px 190px;background-position:center;border-bottom:3px double #795333}
+.hero:before{opacity:.09;background-size:5px 5px}
+.hero h1{color:#48272a;text-shadow:1px 1px #f2dcb0}
+.hero p,.signal-strip{color:#482d21}
+.hero figure,.media,details{background:#fbefd8;border-color:#9e784a}
+.hero figure{box-shadow:5px 5px #72413a}
+.hero img{background:#e7c99a}
+.cta{background:var(--wine);color:#fff2d6;border:1px solid #8b6038;box-shadow:3px 3px #b38b4e}
+.signal-line{stroke:#68412d}
+.summary{background-color:#e1c794;background-image:url("diagrams/arabesque.svg");background-size:150px;border-bottom:3px double #957144}
+.layout main>section{background-color:#f7e9cddd}
+.section,.toc,footer{border-color:#b6996d}
+.toc a.active{background:#e4c99d;border-color:var(--wine);color:var(--wine)}
+.label,.note,.muted,.caption small,figcaption{color:#6d4d34}
+h1,h2,h3,.caption strong{color:#48272a}
+summary{color:var(--wine)}
+.progress-bar{background:var(--wine)}
+footer{background:#e1c794}
+
+.brand i{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.4;border-radius:3px;padding:3px 8px}
+.hero figure{border:4px double #936639;padding:6px;background:#e7ca95;border-radius:3px}
+.hero img{object-fit:cover;border:1px solid #b08b59}
+.hero figcaption{background:#f4e2bb;color:#68452e}
+.hero:after{content:"";position:absolute;inset:9px;border:1px solid #94653855;pointer-events:none}
+</style>
 </head><body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
-<header><a class="brand" href="#"><i>∿</i> ON AIR.</a><nav><a href="#">Overview</a><a href="#before">Sound tests</a><a href="#build">The build</a><a href="#schematic">Circuit guide</a><a href="#labs">Labs</a></nav></header>
-<section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a><div class="signal-strip" aria-hidden="true"><svg viewBox="0 0 440 48" preserveAspectRatio="none"><path class="signal-line" d="M0 24H25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h25"/></svg><span>Signal journal / 01</span></div></div><figure><img src="media/connection.jpeg" alt="Hand-drawn diagram showing two windings on a ferrite rod, with TP1, input and ground labeled"><figcaption>Our sketch of the core connection</figcaption></figure></section>
+<header><a class="brand" href="#"><i lang="ar" dir="rtl">راديو</i> ON AIR.</a><nav><a href="#">Overview</a><a href="#before">Sound tests</a><a href="#build">The build</a><a href="#schematic">Circuit guide</a><a href="#labs">Labs</a></nav></header>
+<section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a><div class="signal-strip" aria-hidden="true"><svg viewBox="0 0 440 48" preserveAspectRatio="none"><path class="signal-line" d="M0 24H25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h25"/></svg><span>Signal journal / 01</span></div></div><figure><img src="media/vintage-case.webp" alt="Our handmade radio with vintage Arabic collage artwork and a front speaker"><figcaption>Our vintage-inspired radio enclosure</figcaption></figure></section>
 <div class="summary"><div><b>01</b><span><strong>First attempt</strong><small>Coil alone, unclear audio</small></span></div><div><b>02</b><span><strong>Our change</strong><small>Added a ferrite core</small></span></div><div><b>03</b><span><strong>Retest</strong><small>Recorded two more clips</small></span></div></div>
 <div class="layout"><aside class="toc" aria-label="On this page"><div class="label muted">On this page</div><nav>
 <a href="#labs">Lab circuits</a><a href="#schematic">Combined circuit</a><a href="#build">Circuit in view</a><a href="#before">Before the core</a><a href="#core">Ferrite core</a><a href="#after">After the core</a><a href="#finished">Finished radio</a></nav></aside><main><section class="section" id="labs"><div class="label muted">Project recordings</div><h2>Independent lab circuits</h2><p class="muted">Start with the three separate radio circuits. Each lab includes a recording and an expandable schematic.</p>
@@ -88,12 +111,7 @@ model-viewer{display:block;width:100%;height:clamp(310px,44vw,570px);background:
 <figure class="media" style="margin:0"><img src="media/ferrite.jpeg" alt="Ferrite rod held by hand"><figcaption>Ferrite rod used in the project</figcaption></figure>
 <figure class="media" style="margin:0"><img src="media/connection.jpeg" alt="Connection sketch with TP1 and input labels"><figcaption>Connection sketch</figcaption></figure></div>
 <details><summary>Read the connection notes</summary><p>The drawing labels the main winding at TP1 and the smaller winding at IN. The lower connection is marked as ground. The arrow indicates movement along the rod.</p></details></section>
-<section class="section" id="after"><div class="label muted">Listening test</div><h2>After the core</h2><p>Compare the two recordings made after adding the ferrite core.</p><div class="grid"><article class="media"><video controls preload="metadata" playsinline src="media/after1.mp4"></video><div class="caption"><strong>After the core · 1</strong><small>First follow-up recording</small></div></article><article class="media"><video controls preload="metadata" playsinline src="media/after2.mp4"></video><div class="caption"><strong>After the core · 2</strong><small>Second follow-up recording</small></div></article></div></section><section class="section" id="finished"><div class="label muted">Final showcase</div><h2>Radio in its home</h2><p class="muted">See the radio in its finished design.</p><div class="product-viewer">
-<div class="product-heading"><div class="label muted">Interactive product study</div><h3>Panasonic R-218D</h3><p class="note">A 3D interpretation of the vintage three-band radio specification.</p></div>
-<model-viewer id="radioModel" src="models/panasonic-r218d.glb" poster="models/radio-poster.png" alt="Charcoal portable radio with silver tuning bezel, three-band dial, horizontal speaker louvers, side wheels and chrome antenna" camera-controls touch-action="pan-y" camera-orbit="28deg 68deg 105%" min-camera-orbit="auto 0deg 55%" max-camera-orbit="auto 180deg 180%" shadow-intensity="1" shadow-softness=".8" exposure="1" interaction-prompt="auto" loading="lazy"></model-viewer>
-<div class="viewer-tools"><span>Drag to orbit · Scroll or pinch to zoom</span><button type="button" id="modelZoomOut" aria-label="Zoom out">−</button><button type="button" id="modelZoomIn" aria-label="Zoom in">+</button><button type="button" id="modelSpin" aria-pressed="false">Auto rotate</button><button type="button" id="modelReset">Reset view</button></div>
-</div><p class="note">Model dimensions and markings are interpreted from the specification. The project video below shows our actual radio.</p>
-<figure class="media" style="margin:16px 0;max-width:760px"><video controls playsinline preload="metadata" src="media/radio-home.mp4" style="height:auto;max-height:480px"></video><figcaption>Our assembled radio in its enclosure</figcaption></figure></section></main></div>
+<section class="section" id="after"><div class="label muted">Listening test</div><h2>After the core</h2><p>Compare the two recordings made after adding the ferrite core.</p><div class="grid"><article class="media"><video controls preload="metadata" playsinline src="media/after1.mp4"></video><div class="caption"><strong>After the core · 1</strong><small>First follow-up recording</small></div></article><article class="media"><video controls preload="metadata" playsinline src="media/after2.mp4"></video><div class="caption"><strong>After the core · 2</strong><small>Second follow-up recording</small></div></article></div></section><section class="section" id="finished"><div class="label muted">Final showcase</div><h2>Radio in its home</h2><p class="muted">See the radio in its finished design.</p><p class="muted">The completed enclosure combines vintage Arabic artwork with our radio circuit.</p><figure class="media" style="margin:16px 0;max-width:760px"><video controls playsinline preload="metadata" src="media/radio-home.mp4" style="height:auto;max-height:480px"></video><figcaption>Our assembled radio in its enclosure</figcaption></figure></section></main></div>
 <footer>ON AIR. · ELEG103 radio project journal</footer>
 <script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()})));
 document.querySelectorAll('[data-silent]').forEach(v=>{v.muted=true;v.addEventListener('volumechange',()=>{if(!v.muted)v.muted=true})});
@@ -114,13 +132,6 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
 }
 
 
-const model=document.getElementById('radioModel');
-const spinButton=document.getElementById('modelSpin');
-function changeDistance(factor){const orbit=model.getCameraOrbit();model.cameraOrbit=orbit.theta+'rad '+orbit.phi+'rad '+Math.max(orbit.radius*.55,Math.min(20,orbit.radius*factor))+'m'}
-document.getElementById('modelZoomIn').onclick=()=>changeDistance(.85);
-document.getElementById('modelZoomOut').onclick=()=>changeDistance(1.18);
-spinButton.onclick=()=>{model.autoRotate=!model.autoRotate;spinButton.textContent=model.autoRotate?'Pause rotation':'Auto rotate';spinButton.setAttribute('aria-pressed',String(model.autoRotate))};
-document.getElementById('modelReset').onclick=()=>{model.autoRotate=false;spinButton.textContent='Auto rotate';spinButton.setAttribute('aria-pressed','false');model.cameraOrbit='28deg 68deg 105%';model.fieldOfView='auto';model.jumpCameraToGoal()};
 </script>
 </body></html>
 
