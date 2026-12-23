@@ -59,29 +59,18 @@ header,.toc{background-color:#f7efdf}
 .layout main>section{background-color:#f7efdfd9}
 @media(max-width:760px){.hero{background-size:auto 65%;background-position:right bottom}}
 
-/* Interactive radio exhibit */
-.viewer{border:1px solid #a69b84;border-radius:12px;overflow:hidden;margin:20px 0 26px;background:#ece7da}
-.stage3d{height:clamp(300px,40vw,470px);position:relative;overflow:hidden;perspective:1100px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 35%,#fffdf5,#e4ddca 75%)}
-.stage3d.dragging{cursor:grabbing}
-.stage3d:focus-visible{outline:3px solid #a13d22;outline-offset:-3px}
-.plinth{position:absolute;width:75%;height:32%;left:12.5%;bottom:8%;border:1px solid #a99f89;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 22px,#a99f8930 23px 24px,transparent 25px 37px);box-shadow:0 8px 0 #cfc5af;pointer-events:none}
-.box-anchor{position:absolute;top:48%;left:50%;width:360px;height:110px;transform:translate(-50%,-50%);transform-style:preserve-3d;pointer-events:none}
-.box3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:scale(var(--fit,1)) rotateX(var(--rx,-23deg)) rotateY(var(--ry,-30deg))}
-.face3d{position:absolute;left:50%;top:50%;backface-visibility:hidden;background-size:100% 100%;background-repeat:no-repeat;border:1px solid #69492d}
-.face-front,.face-back{width:360px;height:110px}
-.face-front{background-image:url('diagrams/case-front.webp');transform:translate(-50%,-50%) translateZ(83px)}
-.face-back{background-image:url('diagrams/case-back.webp');transform:translate(-50%,-50%) rotateY(180deg) translateZ(83px)}
-.face-top,.face-bottom{width:360px;height:166px}
-.face-top{background-image:url('diagrams/case-top.webp');transform:translate(-50%,-50%) rotateX(90deg) translateZ(55px)}
-.face-bottom{background:repeating-linear-gradient(45deg,#503b2a,#503b2a 8px,#594330 9px,#594330 16px);transform:translate(-50%,-50%) rotateX(-90deg) translateZ(55px)}
-.face-left,.face-right{width:166px;height:110px;background-image:url('diagrams/case-side.webp')}
-.face-left{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(180px)}
-.face-right{transform:translate(-50%,-50%) rotateY(90deg) translateZ(180px)}
+
+/* Product model viewer */
+.product-viewer{border:1px solid #a69b84;border-radius:12px;overflow:hidden;margin:20px 0 12px;background:#ece7da}
+.product-heading{padding:16px 20px;background:#f7efdf;border-bottom:1px solid #a69b84}
+.product-heading h3{margin:4px 0}
+model-viewer{display:block;width:100%;height:clamp(310px,44vw,570px);background:radial-gradient(ellipse at 50% 30%,#fffdf5,#e4ddca 75%);--poster-color:transparent;touch-action:pan-y}
 .viewer-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:#f7efdf;border-top:1px solid #a69b84}
 .viewer-tools button{border:1px solid #827b65;border-radius:5px;background:#fff8e9;color:#29291f;padding:7px 12px;font-size:14px}
-.viewer-tools button:focus-visible{outline:2px solid #a13d22}
+.viewer-tools button:focus-visible,model-viewer:focus-visible{outline:2px solid #a13d22}
 .viewer-tools span{font-size:13px;color:#625c4c;margin-right:auto}
-</style></head><body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+</style><script type="module" src="vendor/model-viewer.min.js"></script>
+</head><body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 <header><a class="brand" href="#"><i>∿</i> ON AIR.</a><nav><a href="#">Overview</a><a href="#before">Sound tests</a><a href="#build">The build</a><a href="#schematic">Circuit guide</a><a href="#labs">Labs</a></nav></header>
 <section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a><div class="signal-strip" aria-hidden="true"><svg viewBox="0 0 440 48" preserveAspectRatio="none"><path class="signal-line" d="M0 24H25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h25"/></svg><span>Signal journal / 01</span></div></div><figure><img src="media/connection.jpeg" alt="Hand-drawn diagram showing two windings on a ferrite rod, with TP1, input and ground labeled"><figcaption>Our sketch of the core connection</figcaption></figure></section>
 <div class="summary"><div><b>01</b><span><strong>First attempt</strong><small>Coil alone, unclear audio</small></span></div><div><b>02</b><span><strong>Our change</strong><small>Added a ferrite core</small></span></div><div><b>03</b><span><strong>Retest</strong><small>Recorded two more clips</small></span></div></div>
@@ -99,9 +88,12 @@ header,.toc{background-color:#f7efdf}
 <figure class="media" style="margin:0"><img src="media/ferrite.jpeg" alt="Ferrite rod held by hand"><figcaption>Ferrite rod used in the project</figcaption></figure>
 <figure class="media" style="margin:0"><img src="media/connection.jpeg" alt="Connection sketch with TP1 and input labels"><figcaption>Connection sketch</figcaption></figure></div>
 <details><summary>Read the connection notes</summary><p>The drawing labels the main winding at TP1 and the smaller winding at IN. The lower connection is marked as ground. The arrow indicates movement along the rod.</p></details></section>
-<section class="section" id="after"><div class="label muted">Listening test</div><h2>After the core</h2><p>Compare the two recordings made after adding the ferrite core.</p><div class="grid"><article class="media"><video controls preload="metadata" playsinline src="media/after1.mp4"></video><div class="caption"><strong>After the core · 1</strong><small>First follow-up recording</small></div></article><article class="media"><video controls preload="metadata" playsinline src="media/after2.mp4"></video><div class="caption"><strong>After the core · 2</strong><small>Second follow-up recording</small></div></article></div></section><section class="section" id="finished"><div class="label muted">Final showcase</div><h2>Radio in its home</h2><p class="muted">See the radio in its finished design.</p><div class="viewer"><div class="stage3d" id="stage3d" tabindex="0" role="group" aria-label="Interactive radio model. Drag or use arrow keys to rotate."><div class="plinth"></div><div class="box-anchor"><div class="box3d" id="box3d"><div class="face3d face-front"></div><div class="face3d face-back"></div><div class="face3d face-top"></div><div class="face3d face-bottom"></div><div class="face3d face-left"></div><div class="face3d face-right"></div></div></div></div>
-<div class="viewer-tools"><span>Drag to rotate · Arrow keys also work</span><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="spin" aria-pressed="false">Auto rotate</button><button type="button" id="reset3d">Reset</button></div></div>
-<p class="note">Photo-textured model. The underside and side proportions are approximated.</p><figure class="media" style="margin:16px 0;max-width:760px"><video controls playsinline preload="metadata" src="media/radio-home.mp4" style="height:auto;max-height:480px"></video><figcaption>Our assembled radio in its enclosure</figcaption></figure></section></main></div>
+<section class="section" id="after"><div class="label muted">Listening test</div><h2>After the core</h2><p>Compare the two recordings made after adding the ferrite core.</p><div class="grid"><article class="media"><video controls preload="metadata" playsinline src="media/after1.mp4"></video><div class="caption"><strong>After the core · 1</strong><small>First follow-up recording</small></div></article><article class="media"><video controls preload="metadata" playsinline src="media/after2.mp4"></video><div class="caption"><strong>After the core · 2</strong><small>Second follow-up recording</small></div></article></div></section><section class="section" id="finished"><div class="label muted">Final showcase</div><h2>Radio in its home</h2><p class="muted">See the radio in its finished design.</p><div class="product-viewer">
+<div class="product-heading"><div class="label muted">Interactive product study</div><h3>Panasonic R-218D</h3><p class="note">A 3D interpretation of the vintage three-band radio specification.</p></div>
+<model-viewer id="radioModel" src="models/panasonic-r218d.glb" poster="models/radio-poster.png" alt="Charcoal portable radio with silver tuning bezel, three-band dial, horizontal speaker louvers, side wheels and chrome antenna" camera-controls touch-action="pan-y" camera-orbit="28deg 68deg 105%" min-camera-orbit="auto 0deg 55%" max-camera-orbit="auto 180deg 180%" shadow-intensity="1" shadow-softness=".8" exposure="1" interaction-prompt="auto" loading="lazy"></model-viewer>
+<div class="viewer-tools"><span>Drag to orbit · Scroll or pinch to zoom</span><button type="button" id="modelZoomOut" aria-label="Zoom out">−</button><button type="button" id="modelZoomIn" aria-label="Zoom in">+</button><button type="button" id="modelSpin" aria-pressed="false">Auto rotate</button><button type="button" id="modelReset">Reset view</button></div>
+</div><p class="note">Model dimensions and markings are interpreted from the specification. The project video below shows our actual radio.</p>
+<figure class="media" style="margin:16px 0;max-width:760px"><video controls playsinline preload="metadata" src="media/radio-home.mp4" style="height:auto;max-height:480px"></video><figcaption>Our assembled radio in its enclosure</figcaption></figure></section></main></div>
 <footer>ON AIR. · ELEG103 radio project journal</footer>
 <script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()})));
 document.querySelectorAll('[data-silent]').forEach(v=>{v.muted=true;v.addEventListener('volumechange',()=>{if(!v.muted)v.muted=true})});
@@ -121,22 +113,14 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
  document.documentElement.classList.add('reveal-ready');
 }
 
-const stage=document.getElementById('stage3d'),box=document.getElementById('box3d');
-let rx=-23,ry=-30,zoom=1,drag=null,spinning=false,last=0;
-const spin=document.getElementById('spin');
-function renderBox(){const fit=Math.min(1.35,stage.clientWidth/510,stage.clientHeight/300);box.style.setProperty('--fit',fit*zoom);box.style.setProperty('--rx',rx+'deg');box.style.setProperty('--ry',ry+'deg')}
-function stopSpin(){spinning=false;spin.textContent='Auto rotate';spin.setAttribute('aria-pressed','false')}
-stage.addEventListener('pointerdown',e=>{if(e.button!==0)return;stopSpin();drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);stage.classList.add('dragging')});
-stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag.x)*.55;rx=Math.max(-85,Math.min(85,rx-(e.clientY-drag.y)*.55));drag={x:e.clientX,y:e.clientY};renderBox()});
-function endDrag(){drag=null;stage.classList.remove('dragging')}
-stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);stage.addEventListener('lostpointercapture',endDrag);
-stage.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();stopSpin();if(e.key==='ArrowLeft')ry-=12;if(e.key==='ArrowRight')ry+=12;if(e.key==='ArrowUp')rx=Math.max(-85,rx-12);if(e.key==='ArrowDown')rx=Math.min(85,rx+12);renderBox()});
-document.getElementById('zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.15);renderBox()};
-document.getElementById('zoomOut').onclick=()=>{zoom=Math.max(.65,zoom-.15);renderBox()};
-document.getElementById('reset3d').onclick=()=>{stopSpin();rx=-23;ry=-30;zoom=1;renderBox()};
-spin.onclick=()=>{spinning=!spinning;spin.textContent=spinning?'Pause rotation':'Auto rotate';spin.setAttribute('aria-pressed',String(spinning));last=0;if(spinning)requestAnimationFrame(tick)};
-function tick(t){if(!spinning)return;if(last)ry+=Math.min(50,t-last)*.025;last=t;renderBox();requestAnimationFrame(tick)}
-window.addEventListener('resize',renderBox);renderBox();
+
+const model=document.getElementById('radioModel');
+const spinButton=document.getElementById('modelSpin');
+function changeDistance(factor){const orbit=model.getCameraOrbit();model.cameraOrbit=orbit.theta+'rad '+orbit.phi+'rad '+Math.max(orbit.radius*.55,Math.min(20,orbit.radius*factor))+'m'}
+document.getElementById('modelZoomIn').onclick=()=>changeDistance(.85);
+document.getElementById('modelZoomOut').onclick=()=>changeDistance(1.18);
+spinButton.onclick=()=>{model.autoRotate=!model.autoRotate;spinButton.textContent=model.autoRotate?'Pause rotation':'Auto rotate';spinButton.setAttribute('aria-pressed',String(model.autoRotate))};
+document.getElementById('modelReset').onclick=()=>{model.autoRotate=false;spinButton.textContent='Auto rotate';spinButton.setAttribute('aria-pressed','false');model.cameraOrbit='28deg 68deg 105%';model.fieldOfView='auto';model.jumpCameraToGoal()};
 </script>
 </body></html>
 
