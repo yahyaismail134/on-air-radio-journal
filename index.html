@@ -16,9 +16,32 @@ header{gap:12px;flex-wrap:wrap}nav{flex-wrap:wrap}#labs details img{display:bloc
 #before .grid{grid-template-columns:minmax(0,420px)}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:16px}.toc{position:sticky;top:0;z-index:3;background:#f7efdf;border:0;border-bottom:1px solid #a69b84;padding:8px 0}.toc nav{flex-direction:row;overflow-x:auto;white-space:nowrap;margin-top:4px}.toc a{border-left:0;border-bottom:3px solid transparent}.layout section{scroll-margin-top:95px}}
 @media(max-width:480px){#after .grid{grid-template-columns:1fr}}
-</style></head><body>
+
+/* Signal motion */
+body{overflow-x:hidden}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:radial-gradient(#29291f 1px,transparent 1px);background-size:6px 6px}
+.hero figure{position:relative;transition:transform .35s ease,box-shadow .35s ease}
+.hero figure:hover{transform:translateY(-4px);box-shadow:7px 9px #29291f}
+.signal-strip{display:flex;align-items:center;gap:12px;max-width:420px;margin-top:22px;color:#29291f}
+.signal-strip svg{width:60%;height:38px;overflow:hidden}
+.signal-strip span{font:700 10px Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.signal-line{fill:none;stroke:#29291f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;animation:trace-signal 4s ease-in-out infinite}
+@keyframes trace-signal{0%{stroke-dashoffset:700}55%,100%{stroke-dashoffset:0}}
+.progress-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;pointer-events:none;background:transparent}
+.progress-bar{height:100%;width:100%;background:#a13d22;transform:scaleX(0);transform-origin:left}
+.cta{transition:transform .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-3px);box-shadow:3px 4px #f7efdf}
+.toc a{transition:color .18s ease,background .18s ease,border-color .18s ease}
+.media{transition:box-shadow .25s ease,border-color .25s ease}
+.media:focus-within{box-shadow:0 0 0 2px #a13d22}
+@media(hover:hover){article.media:hover{box-shadow:0 5px 15px #29291f18}}
+.reveal-ready .reveal{opacity:0;transform:translateY(15px);transition:opacity .55s ease,transform .55s ease}
+.reveal-ready .reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-ready .reveal{opacity:1;transform:none}}
+</style></head><body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 <header><a class="brand" href="#"><i>∿</i> ON AIR.</a><nav><a href="#">Overview</a><a href="#before">Sound tests</a><a href="#build">The build</a><a href="#schematic">Circuit guide</a><a href="#labs">Labs</a></nav></header>
-<section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a></div><figure><img src="media/connection.jpeg" alt="Hand-drawn diagram showing two windings on a ferrite rod, with TP1, input and ground labeled"><figcaption>Our sketch of the core connection</figcaption></figure></section>
+<section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a><div class="signal-strip" aria-hidden="true"><svg viewBox="0 0 440 48" preserveAspectRatio="none"><path class="signal-line" d="M0 24H25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h25"/></svg><span>Signal journal / 01</span></div></div><figure><img src="media/connection.jpeg" alt="Hand-drawn diagram showing two windings on a ferrite rod, with TP1, input and ground labeled"><figcaption>Our sketch of the core connection</figcaption></figure></section>
 <div class="summary"><div><b>01</b><span><strong>First attempt</strong><small>Coil alone, unclear audio</small></span></div><div><b>02</b><span><strong>Our change</strong><small>Added a ferrite core</small></span></div><div><b>03</b><span><strong>Retest</strong><small>Recorded two more clips</small></span></div></div>
 <div class="layout"><aside class="toc" aria-label="On this page"><div class="label muted">On this page</div><nav>
 <a href="#labs">Lab circuits</a><a href="#schematic">Combined circuit</a><a href="#build">Circuit in view</a><a href="#before">Before the core</a><a href="#core">Ferrite core</a><a href="#after">After the core</a></nav></aside><main><section class="section" id="labs"><div class="label muted">Project recordings</div><h2>Independent lab circuits</h2><p class="muted">Start with the three separate radio circuits. Each lab includes a recording and an expandable schematic.</p>
@@ -41,6 +64,18 @@ document.querySelectorAll('[data-silent]').forEach(v=>{v.muted=true;v.addEventLi
 const links=[...document.querySelectorAll('.toc a')];
 function highlight(){let current=links[0];for(const a of links){let el=document.querySelector(a.getAttribute('href'));if(el && el.getBoundingClientRect().top<150)current=a}links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 window.addEventListener('scroll',highlight,{passive:true});highlight();
+
+const progressBar=document.getElementById('progressBar');
+let pending=false;
+function updateProgress(){const range=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.transform='scaleX('+(range>0?Math.min(1,window.scrollY/range):0)+')';pending=false}
+window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateProgress)}},{passive:true});
+window.addEventListener('resize',updateProgress);updateProgress();
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const elements=[...document.querySelectorAll('.layout main>section')];
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.04});
+ elements.forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+ document.documentElement.classList.add('reveal-ready');
+}
 </script>
 </body></html>
 
