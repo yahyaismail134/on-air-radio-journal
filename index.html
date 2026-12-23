@@ -39,6 +39,25 @@ body{overflow-x:hidden}
 .reveal-ready .reveal{opacity:0;transform:translateY(15px);transition:opacity .55s ease,transform .55s ease}
 .reveal-ready .reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal-ready .reveal{opacity:1;transform:none}}
+
+/* Radio drafting paper */
+body{
+ background-color:#f7efdf;
+ background-image:linear-gradient(#827b6510 1px,transparent 1px),linear-gradient(90deg,#827b6510 1px,transparent 1px);
+ background-size:28px 28px;
+ background-attachment:fixed
+}
+header,.toc{background-color:#f7efdf}
+.hero{
+ background-color:#e9673f;
+ background-image:url("diagrams/wave-background.svg");
+ background-repeat:no-repeat;
+ background-position:right center;
+ background-size:auto 115%
+}
+.hero:before{opacity:.07}
+.layout main>section{background-color:#f7efdfd9}
+@media(max-width:760px){.hero{background-size:auto 65%;background-position:right bottom}}
 </style></head><body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 <header><a class="brand" href="#"><i>∿</i> ON AIR.</a><nav><a href="#">Overview</a><a href="#before">Sound tests</a><a href="#build">The build</a><a href="#schematic">Circuit guide</a><a href="#labs">Labs</a></nav></header>
 <section class="hero"><div><div class="label">ELEG103 · Radio project journal</div><h1>Finding the signal.</h1><p>Our first coil picked up a weak, unclear sound. We added a ferrite core and recorded the radio again to compare the result.</p><a class="cta" href="#labs">Explore the lab circuits ↓</a><div class="signal-strip" aria-hidden="true"><svg viewBox="0 0 440 48" preserveAspectRatio="none"><path class="signal-line" d="M0 24H25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h22l8-9 8 18 8-25 8 32 8-21 8 13 8-8h25l8-6 8 12 8-19 8 26 8-19 8 12 8-6h25"/></svg><span>Signal journal / 01</span></div></div><figure><img src="media/connection.jpeg" alt="Hand-drawn diagram showing two windings on a ferrite rod, with TP1, input and ground labeled"><figcaption>Our sketch of the core connection</figcaption></figure></section>
